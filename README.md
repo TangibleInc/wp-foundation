@@ -1,6 +1,6 @@
 # wp-foundation
 
-`tangible/wp-foundation` is the shared vocabulary of Tangible's WordPress packages. Today that is one class: `Tangible\Foundation\Plugin`, a typed description of a plugin.
+`tangible/wp-foundation` is the shared vocabulary of Tangible's WordPress packages. Today that is `Tangible\Foundation\Plugin`, a typed description of a plugin, and `Tangible\Foundation\Identity`, how a plugin identifies itself to tangible.one.
 
 **Status: a first draft. There's no release yet, and the API can still change until the first tag.**
 
@@ -41,6 +41,19 @@ Everything else is derived from `file`:
 | `url('assets/logo.svg')` | A URL inside the plugin's folder, through `plugins_url()`. No argument: the folder, with a trailing slash |
 
 The constructor throws `InvalidArgumentException` for a slug that isn't an identifier, or for an empty title, version or file.
+
+## `Identity`
+
+An interface with one method. `credential()` returns what proves who the plugin is right now, or `null` when there is nothing yet.
+
+Connect accepts an `Identity` without knowing which package made it:
+
+| Plugin | Its identity | Implemented by |
+|---|---|---|
+| Free | the connection the whole site shares | Connect |
+| Paid | its license key | Licensing (not built yet) |
+
+A plugin has exactly one. The credential is a secret: never logged, printed or put in a URL.
 
 ## What doesn't belong here
 
