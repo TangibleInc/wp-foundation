@@ -1,6 +1,6 @@
 {
   "name": "tangible/wp-foundation",
-  "description": "The shared vocabulary of Tangible's WordPress packages: one typed description of a plugin.",
+  "description": "The shared vocabulary of Tangible's WordPress packages: what a plugin is, and how it identifies itself to tangible.one.",
   "type": "jetpack-library",
   "license": "GPL-2.0-or-later",
   "require": {
